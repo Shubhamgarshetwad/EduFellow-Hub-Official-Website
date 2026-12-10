@@ -1,0 +1,314 @@
+
+/* =========================================
+   EDUFELLOW HUB — RESPONSIVE DESIGN
+   Mobile • Tablet • Desktop
+========================================= */
+
+
+/* TABLET: 1024px and below */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        width: 94%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .brand-logo img {
+        width: 68px;
+        height: 68px;
+    }
+
+    .nav-cta {
+        padding: 10px 16px;
+    }
+
+    .hero-section {
+        min-height: 560px;
+        padding: 85px 5%;
+    }
+
+    .section {
+        padding: 75px 5%;
+    }
+}
+
+
+/* SMALL TABLET & MOBILE: 768px and below */
+
+@media (max-width: 768px) {
+
+    .announcement-bar {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    /* Navbar Layout */
+
+    .navbar {
+        min-height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .brand-logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Hamburger Button */
+
+    .menu-toggle {
+        display: flex;
+        order: 2;
+        flex-shrink: 0;
+    }
+
+    /* Navigation Actions */
+
+    .nav-actions {
+        order: 3;
+        gap: 10px;
+    }
+
+    .language-switcher {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .nav-cta {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    /* Mobile Navigation Menu */
+
+    .nav-links {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 0;
+        padding: 10px 0;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+        background: var(--light-bg);
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Hero Section */
+
+    .hero-section {
+        min-height: 520px;
+        padding: 75px 6%;
+    }
+
+    .hero-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    /* Common Sections */
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+}
+
+
+/* MOBILE: 480px and below */
+
+@media (max-width: 480px) {
+
+    .announcement-bar {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .navbar {
+        width: 92%;
+        gap: 8px;
+    }
+
+    .brand-logo img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .language-switcher {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .nav-cta {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .nav-links {
+        gap: 0;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+        padding: 11px 12px;
+    }
+
+    /* Hero Section */
+
+    .hero-section {
+        min-height: 490px;
+        padding: 65px 6%;
+    }
+
+    .hero-label,
+    .section-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-bottom: 27px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .btn {
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+
+    /* Common Sections */
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section h2 {
+        font-size: 27px;
+    }
+
+    .section p:not(.section-label) {
+        font-size: 14px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding: 25px 12px;
+    }
+
+    .site-footer p {
+        font-size: 11px;
+    }
+}
+
+
+/* VERY SMALL MOBILE: 360px and below */
+
+@media (max-width: 360px) {
+
+    .navbar {
+        gap: 6px;
+    }
+
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .brand-logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .menu-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-cta {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .language-switcher {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .nav-links {
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+}
