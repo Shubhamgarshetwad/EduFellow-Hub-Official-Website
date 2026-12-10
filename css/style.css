@@ -226,11 +226,18 @@ img {
 
 .hero-label,
 .section-label {
-    color: var(--green);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 18px;
+}
+
+.hero-label {
+    color: var(--green);
+}
+
+.section-label {
+    color: #176B45;
 }
 
 .hero-content h1 {
