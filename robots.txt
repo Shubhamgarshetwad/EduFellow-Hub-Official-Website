@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://edufellow-hub-official-website.netlify.app/sitemap.xml
