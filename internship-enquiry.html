@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Internship Enquiry | EduFellow Hub</title>
+
+    <meta name="description"
+        content="Enquire about internship opportunities with EduFellow Hub. Learn, develop skills and explore your professional journey.">
+
+    <meta name="theme-color" content="#1B2759">
+
+    <link rel="icon" href="assets/images/brand-logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .internship-page {
+            min-height: 100vh;
+            background: #f5f7fc;
+            padding: 25px 18px 60px;
+        }
+
+        .internship-topbar {
+            max-width: 1100px;
+            margin: 0 auto 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .internship-brand img {
+            width: 175px;
+            height: auto;
+            display: block;
+        }
+
+        .internship-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .internship-back,
+        .language-switcher {
+            padding: 11px 17px;
+            border: 1px solid #dce1ed;
+            border-radius: 8px;
+            background: #fff;
+            color: #1B2759;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .internship-hero {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        .internship-hero-label {
+            color: #1D8654;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .internship-hero h1 {
+            color: #1B2759;
+            font-size: clamp(28px, 5vw, 42px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .internship-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .internship-form-card {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 38px;
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid #e7eaf1;
+            box-shadow: 0 15px 45px rgba(27, 39, 89, 0.09);
+        }
+
+        .internship-form-card h2 {
+            color: #1B2759;
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .internship-form-intro {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .internship-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .internship-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .internship-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .internship-field label {
+            color: #1B2759;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .internship-field input,
+        .internship-field select,
+        .internship-field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dbea;
+            border-radius: 8px;
+            background: #fff;
+            color: #1F1B1D;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .internship-field input:focus,
+        .internship-field select:focus,
+        .internship-field textarea:focus {
+            border-color: #1D8654;
+            box-shadow: 0 0 0 3px rgba(29, 134, 84, 0.12);
+        }
+
+        .internship-field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .internship-submit {
+            grid-column: 1 / -1;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #1B2759;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .internship-submit:hover {
+            background: #1D8654;
+        }
+
+        .internship-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .internship-notice {
+            grid-column: 1 / -1;
+            color: #1B2759;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .internship-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .internship-page {
+                padding: 18px 13px 40px;
+            }
+
+            .internship-topbar {
+                flex-wrap: wrap;
+                margin-bottom: 30px;
+            }
+
+            .internship-brand img {
+                width: 135px;
+            }
+
+            .internship-actions {
+                gap: 7px;
+            }
+
+            .internship-back,
+            .language-switcher {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .internship-form-card {
+                padding: 23px 17px;
+                border-radius: 13px;
+            }
+
+            .internship-form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .internship-field.full-width,
+            .internship-submit,
+            .internship-notice {
+                grid-column: 1;
+            }
+
+            .internship-hero p {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .internship-submit {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="internship-page">
+
+        <header class="internship-topbar">
+
+            <a href="index.html" class="internship-brand"
+                aria-label="EduFellow Hub Home">
+                <img src="assets/images/brand-logo.svg"
+                    alt="EduFellow Hub">
+            </a>
+
+            <div class="internship-actions">
+
+                <a href="index.html"
+                    class="internship-back"
+                    data-en="← Back to Home"
+                    data-mr="← मुख्यपृष्ठावर परत">
+                    ← Back to Home
+                </a>
+
+                <button type="button"
+                    class="language-switcher"
+                    aria-label="Switch language to Marathi">
+                    मराठी
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="internship-hero">
+
+            <span class="internship-hero-label"
+                data-en="EDUFELLOW HUB"
+                data-mr="एडुफेलो हब">
+                EDUFELLOW HUB
+            </span>
+
+            <h1
+                data-en="Explore Internship Opportunities"
+                data-mr="इंटर्नशिपच्या संधी जाणून घ्या">
+                Explore Internship Opportunities
+            </h1>
+
+            <p
+                data-en="Take the next step in your professional journey. Share your details with us to enquire about internship opportunities and receive further information."
+                data-mr="तुमच्या व्यावसायिक प्रवासातील पुढचे पाऊल उचला. इंटर्नशिपच्या संधींबद्दल चौकशी करण्यासाठी आणि अधिक माहिती मिळवण्यासाठी तुमची माहिती भरा.">
+                Take the next step in your professional journey.
+                Share your details with us to enquire about internship
+                opportunities and receive further information.
+            </p>
+
+        </section>
+
+        <section class="internship-form-card">
+
+            <h2
+                data-en="Internship Enquiry Form"
+                data-mr="इंटर्नशिप चौकशी फॉर्म">
+                Internship Enquiry Form
+            </h2>
+
+            <p class="internship-form-intro"
+                data-en="Please complete the details below. All fields are required."
+                data-mr="कृपया खालील माहिती भरा. सर्व माहिती देणे आवश्यक आहे.">
+                Please complete the details below. All fields are required.
+            </p>
+
+            <!-- NETLIFY FORM -->
+            <form
+                id="internship-enquiry-form"
+                name="internship-enquiry"
+                method="POST"
+                action="/"
+                data-netlify="true"
+                netlify-honeypot="bot-field">
+
+                <!-- Required by Netlify -->
+                <input type="hidden"
+                    name="form-name"
+                    value="internship-enquiry">
+
+                <!-- Spam protection: Honeypot -->
+                <div hidden>
+                    <label>
+                        Do not fill this field:
+                        <input name="bot-field">
+                    </label>
+                </div>
+
+                <div class="internship-form-grid">
+
+                    <div class="internship-field">
+
+                        <label for="internship-name"
+                            data-en="Full Name"
+                            data-mr="पूर्ण नाव">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                            id="internship-name"
+                            name="name"
+                            autocomplete="name"
+                            placeholder="Enter your full name"
+                            data-placeholder-en="Enter your full name"
+                            data-placeholder-mr="तुमचे पूर्ण नाव लिहा"
+                            required>
+
+                    </div>
+
+                    <div class="internship-field">
+
+                        <label for="internship-email"
+                            data-en="Email Address"
+                            data-mr="ईमेल पत्ता">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                            id="internship-email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="Enter your email address"
+                            data-placeholder-en="Enter your email address"
+                            data-placeholder-mr="तुमचा ईमेल पत्ता लिहा"
+                            required>
+
+                    </div>
+
+                    <div class="internship-field">
+
+                        <label for="internship-mobile"
+                            data-en="Mobile Number"
+                            data-mr="मोबाईल क्रमांक">
+                            Mobile Number
+                        </label>
+
+                        <input type="tel"
+                            id="internship-mobile"
+                            name="mobile"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            placeholder="10-digit mobile number"
+                            data-placeholder-en="10-digit mobile number"
+                            data-placeholder-mr="१० अंकी मोबाईल क्रमांक"
+                            required>
+
+                    </div>
+
+                    <div class="internship-field">
+
+                        <label for="internship-education"
+                            data-en="Education / Course"
+                            data-mr="शिक्षण / अभ्यासक्रम">
+                            Education / Course
+                        </label>
+
+                        <input type="text"
+                            id="internship-education"
+                            name="education"
+                            placeholder="e.g. B.A., B.Com., B.Sc."
+                            data-placeholder-en="e.g. B.A., B.Com., B.Sc."
+                            data-placeholder-mr="उदा. बी.ए., बी.कॉम., बी.एस्सी."
+                            required>
+
+                    </div>
+
+                    <div class="internship-field full-width">
+
+                        <label for="internship-interest"
+                            data-en="Internship Field of Interest"
+                            data-mr="इंटर्नशिपचे आवडीचे क्षेत्र">
+                            Internship Field of Interest
+                        </label>
+
+                        <select id="internship-interest"
+                            name="interest"
+                            required>
+
+                            <option value=""
+                                data-en="Select your preferred field"
+                                data-mr="तुमचे आवडीचे क्षेत्र निवडा">
+                                Select your preferred field
+                            </option>
+
+                            <option value="Research"
+                                data-en="Research"
+                                data-mr="संशोधन">
+                                Research
+                            </option>
+
+                            <option value="Content Writing"
+                                data-en="Content Writing"
+                                data-mr="कंटेंट रायटिंग">
+                                Content Writing
+                            </option>
+
+                            <option value="Social Media"
+                                data-en="Social Media"
+                                data-mr="सोशल मीडिया">
+                                Social Media
+                            </option>
+
+                            <option value="Graphic Design"
+                                data-en="Graphic Design"
+                                data-mr="ग्राफिक डिझाइन">
+                                Graphic Design
+                            </option>
+
+                            <option value="Administration"
+                                data-en="Administration"
+                                data-mr="प्रशासन">
+                                Administration
+                            </option>
+
+                            <option value="Other"
+                                data-en="Other"
+                                data-mr="इतर">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="internship-field full-width">
+
+                        <label for="internship-message"
+                            data-en="Your Enquiry"
+                            data-mr="तुमची चौकशी">
+                            Your Enquiry
+                        </label>
+
+                        <textarea id="internship-message"
+                            name="message"
+                            placeholder="Write your enquiry here..."
+                            data-placeholder-en="Write your enquiry here..."
+                            data-placeholder-mr="तुमची चौकशी येथे लिहा..."
+                            required></textarea>
+
+                    </div>
+
+                    <button type="submit"
+                        class="internship-submit"
+                        id="internship-submit"
+                        data-en="Submit Enquiry"
+                        data-mr="चौकशी सबमिट करा">
+                        Submit Enquiry
+                    </button>
+
+                    <p class="internship-notice"
+                        id="internship-notice"
+                        aria-live="polite"
+                        role="status"></p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="internship-footer">
+
+            <p
+                data-en="© EduFellow Hub — Learn • Lead • Transform"
+                data-mr="© एडुफेलो हब — शिका • नेतृत्व करा • परिवर्तन घडवा">
+                © EduFellow Hub — Learn • Lead • Transform
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const form = document.getElementById("internship-enquiry-form");
+            const notice = document.getElementById("internship-notice");
+            const submitButton = document.getElementById("internship-submit");
+
+            if (!form || !notice || !submitButton) {
+                return;
+            }
+
+            form.addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                if (!form.reportValidity()) {
+                    return;
+                }
+
+                const language = document.documentElement.lang;
+                const originalButtonText = submitButton.textContent;
+
+                submitButton.disabled = true;
+
+                submitButton.textContent = language === "mr"
+                    ? "पाठवत आहे..."
+                    : "Submitting...";
+
+                notice.textContent = "";
+
+                try {
+
+                    const formData = new FormData(form);
+
+                    const response = await fetch("/", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: new URLSearchParams(formData).toString()
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Form submission failed");
+                    }
+
+                    notice.textContent = language === "mr"
+                        ? "धन्यवाद! तुमची इंटर्नशिप चौकशी यशस्वीरीत्या प्राप्त झाली आहे."
+                        : "Thank you! Your internship enquiry has been submitted successfully.";
+
+                    form.reset();
+
+                } catch (error) {
+
+                    notice.textContent = language === "mr"
+                        ? "माफ करा! फॉर्म पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा."
+                        : "Sorry! Your enquiry could not be submitted. Please try again.";
+
+                    console.error("Internship form error:", error);
+
+                } finally {
+
+                    submitButton.disabled = false;
+
+                    submitButton.textContent = originalButtonText;
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
