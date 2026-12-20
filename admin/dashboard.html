@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="EduFellow Hub secure administration dashboard.">
+
+    <title>Admin Dashboard | EduFellow Hub</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<main class="admin-login-page">
+
+    <section class="login-card">
+
+        <header class="login-header">
+
+            <img
+                src="../assets/images/brand-logo.svg"
+                alt="EduFellow Hub Logo"
+                class="login-logo"
+            >
+
+            <p class="login-label">
+                ADMINISTRATION PORTAL
+            </p>
+
+            <h1>Admin Dashboard</h1>
+
+            <p class="login-description">
+                Welcome to EduFellow Hub Administration.
+            </p>
+
+        </header>
+
+        <div id="dashboard-loading" role="status">
+            Verifying your secure session...
+        </div>
+
+        <section id="dashboard-content" hidden>
+
+            <h2>Welcome, <span id="admin-name">Admin</span></h2>
+
+            <p>
+                Role: <strong id="admin-role">Admin</strong>
+            </p>
+
+            <div class="form-group">
+                <p>
+                    You are securely signed in to the administration portal.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="logout-button"
+                class="login-submit"
+            >
+                Secure Logout
+            </button>
+
+        </section>
+
+        <div
+            id="dashboard-message"
+            class="login-message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <footer class="login-footer">
+            <p>
+                © <span id="admin-year"></span> EduFellow Hub
+            </p>
+
+            <p>Learn • Lead • Transform</p>
+        </footer>
+
+    </section>
+
+</main>
+
+<script type="module" src="js/dashboard.js"></script>
+
+</body>
+</html>

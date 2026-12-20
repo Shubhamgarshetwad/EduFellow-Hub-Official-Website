@@ -1,0 +1,373 @@
+
+/* =========================================
+   EDUFELLOW HUB - ADMIN LOGIN
+   Brand: Navy | Green | Gold | White
+========================================= */
+
+:root {
+    --navy: #1B2759;
+    --green: #1D8654;
+    --yellow: #F9C623;
+    --gold: #EBB43A;
+    --dark: #1F1B1D;
+    --white: #FEFEFE;
+    --muted: #697386;
+    --border: #E2E6EF;
+    --danger: #C62828;
+    --success: #1D8654;
+    --shadow: 0 24px 70px rgba(27, 39, 89, 0.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 10%, rgba(249, 198, 35, 0.13), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(29, 134, 84, 0.12), transparent 32%),
+        #F5F7FC;
+}
+
+/* Main Layout */
+
+.admin-login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+/* Login Card */
+
+.login-card {
+    width: 100%;
+    max-width: 465px;
+    padding: 42px;
+    background: var(--white);
+    border: 1px solid rgba(27, 39, 89, 0.08);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    animation: loginAppear 0.55s ease both;
+}
+
+@keyframes loginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+
+.login-header {
+    text-align: center;
+}
+
+.login-logo {
+    width: 100%;
+    max-width: 195px;
+    height: 85px;
+    object-fit: contain;
+    margin: 0 auto 22px;
+    display: block;
+}
+
+.login-label {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.login-header h1 {
+    color: var(--navy);
+    font-size: 31px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Language Switcher */
+
+.login-language {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 25px 0 30px;
+}
+
+.language-btn {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--navy);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.language-btn:hover,
+.language-btn.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label,
+.mfa-section label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.mfa-section input {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FBFCFF;
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.mfa-section input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(29, 134, 84, 0.12);
+}
+
+.form-group input::placeholder,
+.mfa-section input::placeholder {
+    color: #9AA2B1;
+}
+
+/* Password */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* Forgot Password */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -7px;
+    margin-bottom: 21px;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+
+.login-submit {
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-submit:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Messages */
+
+.login-message {
+    display: none;
+    padding: 12px;
+    margin-bottom: 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-message.error {
+    display: block;
+    color: var(--danger);
+    background: #FFF0F0;
+    border: 1px solid #FFDADA;
+}
+
+.login-message.success {
+    display: block;
+    color: var(--success);
+    background: #EDFAF3;
+    border: 1px solid #CDEEDB;
+}
+
+/* MFA */
+
+.mfa-section {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.mfa-section[hidden] {
+    display: none;
+}
+
+.mfa-section h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.mfa-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.mfa-section input {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    margin-bottom: 18px;
+}
+
+/* Footer */
+
+.login-footer {
+    margin-top: 32px;
+    padding-top: 21px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.login-footer p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.login-footer p:last-child {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* Accessibility */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(249, 198, 35, 0.75);
+    outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .admin-login-page {
+        padding: 20px 14px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+        border-radius: 17px;
+    }
+
+    .login-header h1 {
+        font-size: 26px;
+    }
+
+    .login-logo {
+        max-width: 165px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

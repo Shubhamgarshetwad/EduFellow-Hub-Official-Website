@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Admin Login | EduFellow Hub</title>
+
+    <meta
+        name="description"
+        content="Secure Admin Dashboard Login - EduFellow Hub."
+    >
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <main class="admin-login-page">
+
+        <section class="login-card">
+
+            <header class="login-header">
+
+                <img
+                    src="../assets/images/brand-logo.svg"
+                    alt="EduFellow Hub Logo"
+                    class="login-logo"
+                >
+
+                <p class="login-label"
+                   data-en="ADMINISTRATION PORTAL"
+                   data-mr="प्रशासकीय पोर्टल">
+                    ADMINISTRATION PORTAL
+                </p>
+
+                <h1
+                    data-en="Welcome Back"
+                    data-mr="पुन्हा स्वागत आहे">
+                    Welcome Back
+                </h1>
+
+                <p
+                    class="login-description"
+                    data-en="Sign in to access the EduFellow Hub Admin Dashboard."
+                    data-mr="EduFellow Hub Admin Dashboard मध्ये प्रवेश करण्यासाठी Login करा.">
+                    Sign in to access the EduFellow Hub Admin Dashboard.
+                </p>
+
+            </header>
+
+            <div class="login-language">
+                <button type="button"
+                        id="language-en"
+                        class="language-btn active">
+                    English
+                </button>
+
+                <button type="button"
+                        id="language-mr"
+                        class="language-btn">
+                    मराठी
+                </button>
+            </div>
+
+            <form id="admin-login-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="admin-email"
+                           data-en="Email Address"
+                           data-mr="ईमेल पत्ता">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="admin-email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="admin-password"
+                           data-en="Password"
+                           data-mr="पासवर्ड">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="admin-password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="password-toggle"
+                            aria-label="Show password">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="forgot-password">
+
+                    <button
+                        type="button"
+                        id="forgot-password"
+                        class="text-button"
+                        data-en="Forgot Password?"
+                        data-mr="पासवर्ड विसरलात?">
+                        Forgot Password?
+                    </button>
+
+                </div>
+
+                <div
+                    id="login-message"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <button
+                    type="submit"
+                    id="login-submit"
+                    class="login-submit"
+                    data-en="Secure Login"
+                    data-mr="सुरक्षित Login">
+                    Secure Login
+                </button>
+
+            </form>
+
+            <!-- MFA verification section.
+                 It will be displayed only when required. -->
+
+            <section
+                id="mfa-section"
+                class="mfa-section"
+                hidden>
+
+                <h2
+                    data-en="Two-Factor Verification"
+                    data-mr="दुहेरी सुरक्षा पडताळणी">
+                    Two-Factor Verification
+                </h2>
+
+                <p
+                    data-en="Enter the 6-digit code from your Authenticator App."
+                    data-mr="तुमच्या Authenticator App मधील 6 अंकी Code टाका.">
+                    Enter the 6-digit code from your Authenticator App.
+                </p>
+
+                <label for="mfa-code"
+                       data-en="Verification Code"
+                       data-mr="पडताळणी कोड">
+                    Verification Code
+                </label>
+
+                <input
+                    type="text"
+                    id="mfa-code"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    placeholder="000000"
+                >
+
+                <button
+                    type="button"
+                    id="verify-mfa"
+                    class="login-submit"
+                    data-en="Verify & Continue"
+                    data-mr="पडताळणी करून पुढे जा">
+                    Verify & Continue
+                </button>
+
+            </section>
+
+            <footer class="login-footer">
+
+                <p>
+                    © <span id="admin-year"></span>
+                    EduFellow Hub
+                </p>
+
+                <p
+                    data-en="Learn • Lead • Transform"
+                    data-mr="शिका • नेतृत्व करा • परिवर्तन घडवा">
+                    Learn • Lead • Transform
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/admin-auth.js"></script>
+
+</body>
+</html>
