@@ -570,9 +570,20 @@ loginForm.addEventListener("submit", async event => {
 
         });
 
-        if (error || !data.user) {
-            throw new Error("LOGIN_FAILED");
-        }
+        if (error) {
+    console.error("Supabase sign-in error:", {
+        message: error.message,
+        status: error.status,
+        code: error.code
+    });
+
+    throw new Error("LOGIN_FAILED");
+}
+
+if (!data.user) {
+    console.error("Supabase returned no user.");
+    throw new Error("LOGIN_FAILED");
+}
 
         // Verify admin authorization before MFA enrollment.
 

@@ -333,31 +333,146 @@
 
                     </article>
 
-                    <!-- INTERNSHIPS -->
-                    <article class="opportunity-card">
+                    
+<!-- INTERNSHIPS -->
+<a href="internship-enquiry.html"
+   class="opportunity-card internship-card-link"
+   aria-label="Explore Internship Opportunities">
 
-                        <div class="opportunity-icon">
-                            <span>03</span>
-                        </div>
+    <div class="opportunity-icon">
+        <span>03</span>
+    </div>
 
-                        <h3
-                            data-en="Internships"
-                            data-mr="इंटर्नशिप">
+    <h3
+        data-en="Internships"
+        data-mr="इंटर्नशिप">
 
-                            Internships
+        Internships
 
-                        </h3>
+    </h3>
 
-                        <p
-                            data-en="Gain practical experience and develop skills for your professional journey."
-                            data-mr="व्यावहारिक अनुभव मिळवा आणि व्यावसायिक क्षेत्रातील वाटचालीसाठी आवश्यक कौशल्ये विकसित करा.">
+    <p
+        data-en="Gain practical experience and develop skills for your professional journey."
+        data-mr="व्यावहारिक अनुभव मिळवा आणि व्यावसायिक क्षेत्रातील वाटचालीसाठी आवश्यक कौशल्ये विकसित करा.">
 
-                            Gain practical experience and develop
-                            skills for your professional journey.
+        Gain practical experience and develop
+        skills for your professional journey.
 
-                        </p>
+    </p>
 
-                    </article>
+</a>
+
+
+
+<!-- INTERNSHIP ENQUIRY FORM -->
+<div class="internship-enquiry" id="internship-enquiry" hidden>
+
+    <div class="internship-enquiry-heading">
+        <span
+            class="section-label"
+            data-en="INTERNSHIP ENQUIRY"
+            data-mr="इंटर्नशिप चौकशी">
+            INTERNSHIP ENQUIRY
+        </span>
+
+        <h3
+            data-en="Interested in Internships?"
+            data-mr="इंटर्नशिपसाठी इच्छुक आहात?">
+            Interested in Internships?
+        </h3>
+
+        <p
+            data-en="Fill out the form below to enquire about internship opportunities and receive further information."
+            data-mr="इंटर्नशिपच्या संधींबद्दल चौकशी करण्यासाठी आणि अधिक माहिती मिळवण्यासाठी खालील फॉर्म भरा.">
+            Fill out the form below to enquire about internship opportunities and receive further information.
+        </p>
+    </div>
+
+    <form id="internship-enquiry-form">
+
+        <div class="form-group">
+            <label for="internship-name"
+                data-en="Full Name"
+                data-mr="पूर्ण नाव">Full Name</label>
+
+            <input type="text" id="internship-name" name="name"
+                placeholder="Enter your full name"
+                data-en-placeholder="Enter your full name"
+                data-mr-placeholder="तुमचे पूर्ण नाव लिहा"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="internship-email"
+                data-en="Email Address"
+                data-mr="ईमेल पत्ता">Email Address</label>
+
+            <input type="email" id="internship-email" name="email"
+                placeholder="Enter your email address"
+                data-en-placeholder="Enter your email address"
+                data-mr-placeholder="तुमचा ईमेल पत्ता लिहा"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="internship-mobile"
+                data-en="Mobile Number"
+                data-mr="मोबाईल क्रमांक">Mobile Number</label>
+
+            <input type="tel" id="internship-mobile" name="mobile"
+                placeholder="Enter your mobile number"
+                data-en-placeholder="Enter your mobile number"
+                data-mr-placeholder="तुमचा मोबाईल क्रमांक लिहा"
+                pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+            <label for="internship-education"
+                data-en="Education / Course"
+                data-mr="शिक्षण / अभ्यासक्रम">Education / Course</label>
+
+            <input type="text" id="internship-education" name="education"
+                placeholder="e.g. B.A., B.Com., B.Sc."
+                data-en-placeholder="e.g. B.A., B.Com., B.Sc."
+                data-mr-placeholder="उदा. बी.ए., बी.कॉम., बी.एस्सी."
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="internship-interest"
+                data-en="Internship Field of Interest"
+                data-mr="इंटर्नशिपचे आवडीचे क्षेत्र">Internship Field of Interest</label>
+
+            <input type="text" id="internship-interest" name="interest"
+                placeholder="Enter your preferred field"
+                data-en-placeholder="Enter your preferred field"
+                data-mr-placeholder="तुमचे आवडीचे क्षेत्र लिहा"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="internship-message"
+                data-en="Your Enquiry"
+                data-mr="तुमची चौकशी">Your Enquiry</label>
+
+            <textarea id="internship-message" name="message" rows="4"
+                placeholder="Write your enquiry here..."
+                data-en-placeholder="Write your enquiry here..."
+                data-mr-placeholder="तुमची चौकशी येथे लिहा..."
+                required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary"
+            data-en="Submit Enquiry"
+            data-mr="चौकशी सबमिट करा">
+            Submit Enquiry
+        </button>
+
+        <p class="internship-form-notice" aria-live="polite"></p>
+
+    </form>
+</div>
+
 
                     <!-- COMPETITIONS -->
                     <article class="opportunity-card">

@@ -134,13 +134,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         toastContainer.appendChild(toast);
 
-        // Show notification
-
         requestAnimationFrame(() => {
             toast.classList.add("show");
         });
-
-        // Remove notification
 
         let removeTimer;
 
@@ -193,8 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (formNotice) {
                 formNotice.textContent = message;
             }
-
-            // Show informational notification
 
             showToast(message, "info");
 
