@@ -815,7 +815,7 @@ forgotPassword.addEventListener("click", async () => {
     try {
 
         const redirectUrl =
-    "https://edufellow-hub-official-website.netlify.app/admin/reset-password.html";
+    "https://6b2ac654f2a9cef7f5544e5f--edufellow-hub-official-website.netlify.app/admin/reset-password.html";
 
         const { error } = await supabase.auth.resetPasswordForEmail(
             email,
