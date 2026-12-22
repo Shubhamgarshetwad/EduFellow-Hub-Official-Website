@@ -54,36 +54,13 @@ adminYear.textContent = new Date().getFullYear();
 // ======================================
 
 let recoveryReady = false;
-let recoveryCheckFinished = false;
 let passwordUpdateInProgress = false;
-
-// ======================================
-// RECOVERY URL CHECK
-// ======================================
-
-function hasRecoveryCallback() {
-
-    const searchParams = new URLSearchParams(
-        window.location.search
-    );
-
-    const hashParams = new URLSearchParams(
-        window.location.hash.replace(/^#/, "")
-    );
-
-    return (
-        searchParams.get("type") === "recovery" ||
-        hashParams.get("type") === "recovery" ||
-        Boolean(searchParams.get("code"))
-    );
-}
 
 // ======================================
 // MESSAGE
 // ======================================
 
 function showMessage(message, type = "error") {
-
     resetMessage.textContent = message;
     resetMessage.className = `login-message ${type}`;
 }
@@ -93,67 +70,17 @@ function showMessage(message, type = "error") {
 // ======================================
 
 function setLoading(loading) {
-
     resetButton.disabled = loading;
-
     resetButton.textContent = loading
         ? "Please wait..."
         : "Update Password";
 }
 
 // ======================================
-// ENABLE RECOVERY
+// VERIFY RECOVERY SESSION
 // ======================================
 
-function enableRecovery() {
-
-    recoveryReady = true;
-
-    resetButton.disabled = false;
-
-    showMessage(
-        "Recovery link verified. You can now create a new password.",
-        "success"
-    );
-}
-
-// ======================================
-// AUTH STATE LISTENER
-// ======================================
-
-const {
-    data: authListener
-} = supabase.auth.onAuthStateChange((event, session) => {
-
-    if (!session) {
-        return;
-    }
-
-    if (event === "PASSWORD_RECOVERY") {
-
-        enableRecovery();
-
-        return;
-    }
-
-    // PKCE recovery callback.
-    // Only accept SIGNED_IN when a recovery callback URL is present.
-
-    if (
-        event === "SIGNED_IN" &&
-        hasRecoveryCallback()
-    ) {
-        enableRecovery();
-    }
-
-});
-
-// ======================================
-// INITIALIZE RECOVERY
-// ======================================
-
-async function initializeRecovery() {
-
+async function verifyRecoverySession() {
     resetButton.disabled = true;
 
     showMessage(
@@ -162,80 +89,104 @@ async function initializeRecovery() {
     );
 
     try {
-
-        const {
-            data: sessionData,
-            error: sessionError
-        } = await supabase.auth.getSession();
+        // Allow Supabase time to process the URL callback.
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
 
         if (sessionError) {
             throw sessionError;
         }
 
         if (!sessionData.session) {
-
-            showMessage(
-                "This password reset link is invalid or expired. Please request a new reset email."
-            );
-
-            return;
+            throw new Error("RECOVERY_SESSION_NOT_FOUND");
         }
 
-        const {
-            data: userData,
-            error: userError
-        } = await supabase.auth.getUser();
+        // Verify the authenticated user with Supabase.
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
 
         if (userError || !userData.user) {
-            throw new Error("RECOVERY_USER_VERIFICATION_FAILED");
+            throw userError || new Error("RECOVERY_USER_NOT_FOUND");
         }
 
-        // PASSWORD_RECOVERY event may arrive during initialization.
-        if (recoveryReady) {
-            return;
+        // Require a recovery callback in the current URL.
+        const searchParams = new URLSearchParams(
+            window.location.search
+        );
+
+        const hashParams = new URLSearchParams(
+            window.location.hash.replace(/^#/, "")
+        );
+
+        const hasRecoveryType =
+            searchParams.get("type") === "recovery" ||
+            hashParams.get("type") === "recovery";
+
+        const hasPkceCode = searchParams.has("code");
+
+        if (!hasRecoveryType && !hasPkceCode) {
+            throw new Error("RECOVERY_CALLBACK_MISSING");
         }
 
-        // Accept a verified PKCE recovery callback.
-        if (hasRecoveryCallback()) {
-
-            enableRecovery();
-
-            return;
-        }
+        recoveryReady = true;
+        resetButton.disabled = false;
 
         showMessage(
-            "Recovery link could not be verified. Please open the latest password reset email link."
+            "Recovery link verified. You can now create a new password.",
+            "success"
+        );
+
+        // Remove callback parameters from the visible address bar.
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
         );
 
     } catch (error) {
-
         console.error("Recovery verification failed:", error);
 
+        recoveryReady = false;
+        resetButton.disabled = true;
+
         showMessage(
-            "Unable to verify the recovery link. Please request a new one."
+            "This password reset link is invalid or expired. Please request a new reset email."
         );
-
-    } finally {
-
-        recoveryCheckFinished = true;
-
     }
 }
+
+// ======================================
+// AUTH STATE LISTENER
+// ======================================
+
+const { data: authListener } =
+    supabase.auth.onAuthStateChange((event, session) => {
+
+        if (
+            event === "PASSWORD_RECOVERY" &&
+            session
+        ) {
+            recoveryReady = true;
+            resetButton.disabled = false;
+
+            showMessage(
+                "Recovery link verified. You can now create a new password.",
+                "success"
+            );
+        }
+    });
 
 // ======================================
 // UPDATE PASSWORD
 // ======================================
 
 resetForm.addEventListener("submit", async (event) => {
-
     event.preventDefault();
 
-    if (!recoveryReady || !recoveryCheckFinished) {
-
+    if (!recoveryReady) {
         showMessage(
             "Your recovery session is not verified. Please open the latest reset email link."
         );
-
         return;
     }
 
@@ -247,34 +198,31 @@ resetForm.addEventListener("submit", async (event) => {
     const confirmation = confirmPassword.value;
 
     if (password.length < 12) {
-
         showMessage(
             "Password must contain at least 12 characters."
         );
-
         return;
     }
 
     if (password !== confirmation) {
-
-        showMessage(
-            "The passwords do not match."
-        );
-
+        showMessage("The passwords do not match.");
         return;
     }
 
     passwordUpdateInProgress = true;
-
     setLoading(true);
 
     try {
+        // Confirm the recovery session is still valid.
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
 
-        const {
-            data,
-            error
-        } = await supabase.auth.updateUser({
-            password: password
+        if (sessionError || !sessionData.session) {
+            throw sessionError || new Error("RECOVERY_SESSION_EXPIRED");
+        }
+
+        const { data, error } = await supabase.auth.updateUser({
+            password
         });
 
         if (error) {
@@ -286,7 +234,6 @@ resetForm.addEventListener("submit", async (event) => {
         }
 
         recoveryReady = false;
-
         resetForm.reset();
 
         showMessage(
@@ -308,7 +255,6 @@ resetForm.addEventListener("submit", async (event) => {
         resetForm.appendChild(loginLink);
 
     } catch (error) {
-
         console.error("Password update failed:", error);
 
         showMessage(
@@ -318,11 +264,8 @@ resetForm.addEventListener("submit", async (event) => {
         setLoading(false);
 
     } finally {
-
         passwordUpdateInProgress = false;
-
     }
-
 });
 
 // ======================================
@@ -330,15 +273,12 @@ resetForm.addEventListener("submit", async (event) => {
 // ======================================
 
 window.addEventListener("pagehide", () => {
-
-    if (authListener?.subscription) {
-        authListener.subscription.unsubscribe();
-    }
-
+    authListener?.subscription?.unsubscribe();
 });
 
 // ======================================
 // START
 // ======================================
 
-initializeRecovery();
+// Start after Supabase client initialization.
+verifyRecoverySession();
