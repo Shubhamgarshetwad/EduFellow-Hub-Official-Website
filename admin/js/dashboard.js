@@ -38,6 +38,14 @@ const adminRole = document.getElementById("admin-role");
 const logoutButton = document.getElementById("logout-button");
 const adminYear = document.getElementById("admin-year");
 
+const welcomeAdminName = document.getElementById("welcome-admin-name");
+const settingsAdminName = document.getElementById("settings-admin-name");
+const settingsAdminRole = document.getElementById("settings-admin-role");
+const profileAvatar = document.querySelector(".profile-avatar");
+
+const sidebar = document.getElementById("admin-sidebar");
+const mobileMenuButton = document.getElementById("mobile-menu-button");
+
 if (
     !loading ||
     !dashboardContent ||
@@ -84,10 +92,21 @@ function applyDashboardLanguage() {
         adminRole.textContent = getRoleLabel(adminRole.dataset.role);
     }
 
+    if (settingsAdminRole && adminRole.dataset.role) {
+        settingsAdminRole.textContent = getRoleLabel(adminRole.dataset.role);
+    }
+
     if (dashboardMessage.dataset.en && dashboardMessage.dataset.mr) {
         dashboardMessage.textContent = translate(
             dashboardMessage.dataset.en,
             dashboardMessage.dataset.mr
+        );
+    }
+
+    if (mobileMenuButton) {
+        mobileMenuButton.setAttribute(
+            "aria-label",
+            translate("Toggle navigation", "नेव्हिगेशन उघडा किंवा बंद करा")
         );
     }
 }
@@ -149,6 +168,79 @@ function clearMessage() {
     delete dashboardMessage.dataset.mr;
 
     dashboardMessage.className = "login-message";
+}
+
+// ======================================
+// MOBILE SIDEBAR
+// ======================================
+
+function closeMobileSidebar() {
+
+    if (!sidebar || !mobileMenuButton) {
+        return;
+    }
+
+    sidebar.classList.remove("mobile-open");
+
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+}
+
+function toggleMobileSidebar() {
+
+    if (!sidebar || !mobileMenuButton) {
+        return;
+    }
+
+    const isOpen = sidebar.classList.toggle("mobile-open");
+
+    mobileMenuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+}
+
+if (sidebar && mobileMenuButton) {
+
+    mobileMenuButton.addEventListener("click", toggleMobileSidebar);
+
+    // Close menu after selecting a navigation link.
+
+    sidebar.querySelectorAll(".admin-nav-link").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            closeMobileSidebar();
+
+            sidebar.querySelectorAll(".admin-nav-link").forEach(navLink => {
+                navLink.classList.remove("active");
+            });
+
+            link.classList.add("active");
+
+        });
+
+    });
+
+    // Close menu with Escape key.
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeMobileSidebar();
+        }
+
+    });
+
+    // Close mobile menu when switching to desktop width.
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 760) {
+            closeMobileSidebar();
+        }
+
+    });
+
 }
 
 // ======================================
@@ -274,11 +366,35 @@ async function verifyDashboardAccess() {
 
         // 6. Display authorized admin information.
 
-        adminName.textContent = profile.full_name;
+        const displayName = profile.full_name || "Admin";
+        const roleLabel = getRoleLabel(profile.role);
+
+        adminName.textContent = displayName;
         adminRole.dataset.role = profile.role;
-        adminRole.textContent = getRoleLabel(profile.role);
+        adminRole.textContent = roleLabel;
+
+        if (welcomeAdminName) {
+            welcomeAdminName.textContent = displayName;
+        }
+
+        if (settingsAdminName) {
+            settingsAdminName.textContent = displayName;
+        }
+
+        if (settingsAdminRole) {
+            settingsAdminRole.textContent = roleLabel;
+        }
+
+        if (profileAvatar) {
+            profileAvatar.textContent = displayName
+                .trim()
+                .charAt(0)
+                .toUpperCase() || "A";
+        }
 
         dashboardAuthorized = true;
+
+        applyDashboardLanguage();
 
         hideLoading();
         dashboardContent.hidden = false;
@@ -311,9 +427,6 @@ async function verifyDashboardAccess() {
 // ======================================
 // AUTH STATE MONITORING
 // ======================================
-
-// If the authenticated session is signed out,
-// close the dashboard immediately.
 
 const {
     data: authListener

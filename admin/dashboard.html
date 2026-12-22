@@ -12,80 +12,342 @@
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
-<body>
+<body class="admin-dashboard-body">
 
-<main class="admin-login-page">
+    <div class="admin-app">
 
-    <section class="login-card">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="admin-sidebar">
 
-        <header class="login-header">
+            <a href="../index.html" class="admin-brand">
+                <img
+                    src="../assets/images/brand-logo.svg"
+                    alt="EduFellow Hub Logo"
+                >
+            </a>
 
-            <img
-                src="../assets/images/brand-logo.svg"
-                alt="EduFellow Hub Logo"
-                class="login-logo"
-            >
-
-            <p class="login-label">
-                ADMINISTRATION PORTAL
-            </p>
-
-            <h1>Admin Dashboard</h1>
-
-            <p class="login-description">
-                Welcome to EduFellow Hub Administration.
-            </p>
-
-        </header>
-
-        <div id="dashboard-loading" role="status">
-            Verifying your secure session...
-        </div>
-
-        <section id="dashboard-content" hidden>
-
-            <h2>Welcome, <span id="admin-name">Admin</span></h2>
-
-            <p>
-                Role: <strong id="admin-role">Admin</strong>
-            </p>
-
-            <div class="form-group">
-                <p>
-                    You are securely signed in to the administration portal.
-                </p>
+            <div class="sidebar-heading">
+                ADMINISTRATION
             </div>
 
-            <button
-                type="button"
-                id="logout-button"
-                class="login-submit"
-            >
-                Secure Logout
-            </button>
+            <nav class="admin-navigation" aria-label="Admin navigation">
 
-        </section>
+                <a href="#overview" class="admin-nav-link active">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
 
-        <div
-            id="dashboard-message"
-            class="login-message"
-            role="status"
-            aria-live="polite"
-        ></div>
+                <a href="#enquiries" class="admin-nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Enquiries</span>
+                    <span class="nav-count" id="sidebar-enquiry-count">—</span>
+                </a>
 
-        <footer class="login-footer">
-            <p>
-                © <span id="admin-year"></span> EduFellow Hub
-            </p>
+                <a href="#team" class="admin-nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span>Admin Team</span>
+                </a>
 
-            <p>Learn • Lead • Transform</p>
-        </footer>
+                <a href="#notifications" class="admin-nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span>Notifications</span>
+                </a>
 
-    </section>
+                <a href="#activity" class="admin-nav-link">
+                    <span class="nav-icon">◷</span>
+                    <span>Activity Logs</span>
+                </a>
 
-</main>
+                <a href="#settings" class="admin-nav-link">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
 
-<script type="module" src="js/dashboard.js"></script>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-brand-note">
+                    <strong>Learn • Lead • Transform</strong>
+                    <span>Empowering Student Futures</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="logout-button"
+                    class="sidebar-logout"
+                >
+                    ↗ Secure Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <button
+                    type="button"
+                    class="mobile-menu-button"
+                    id="mobile-menu-button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="admin-sidebar"
+                >
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <span>EDUFELLOW HUB / ADMIN</span>
+                    <h1>Admin Dashboard</h1>
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="profile-avatar" aria-hidden="true">A</div>
+
+                    <div class="profile-info">
+                        <strong id="admin-name">Admin</strong>
+                        <span id="admin-role">Admin</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- SESSION VERIFICATION -->
+            <div id="dashboard-loading" role="status">
+                Verifying your secure session...
+            </div>
+
+            <!-- DASHBOARD CONTENT -->
+            <section id="dashboard-content" hidden>
+
+                <section class="dashboard-welcome" id="overview">
+
+                    <div>
+                        <p class="section-eyebrow">ORGANISATION OVERVIEW</p>
+
+                        <h2>
+                            Welcome back,
+                            <span id="welcome-admin-name">Admin</span>!
+                        </h2>
+
+                        <p>
+                            Manage enquiries, coordinate your team and
+                            support students through EduFellow Hub.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration" aria-hidden="true">
+                        EFH
+                    </div>
+
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="dashboard-statistics" aria-label="Dashboard statistics">
+
+                    <article class="stat-card">
+                        <div class="stat-icon navy">▤</div>
+                        <p>Total Enquiries</p>
+                        <strong id="total-enquiries">—</strong>
+                        <span>All accessible enquiries</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon gold">◷</div>
+                        <p>Pending Enquiries</p>
+                        <strong id="pending-enquiries">—</strong>
+                        <span>Awaiting completion</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">♙</div>
+                        <p>Assigned Enquiries</p>
+                        <strong id="assigned-enquiries">—</strong>
+                        <span>Currently assigned</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple">✓</div>
+                        <p>Completed</p>
+                        <strong id="completed-enquiries">—</strong>
+                        <span>Successfully completed</span>
+                    </article>
+
+                </section>
+
+                <!-- ENQUIRIES -->
+                <section class="dashboard-panel" id="enquiries">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="section-eyebrow">STUDENT MANAGEMENT</p>
+                            <h2>Recent Enquiries</h2>
+                            <p>Review and manage student enquiries.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="admin-secondary-button"
+                            id="view-all-enquiries"
+                        >
+                            View All →
+                        </button>
+                    </div>
+
+                    <div class="enquiry-toolbar">
+
+                        <label class="search-box">
+                            <span aria-hidden="true">⌕</span>
+                            <input
+                                type="search"
+                                id="enquiry-search"
+                                placeholder="Search by name, email or reference..."
+                                aria-label="Search enquiries"
+                            >
+                        </label>
+
+                        <label class="filter-box">
+                            <span class="visually-hidden">Filter by status</span>
+                            <select id="enquiry-status-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="new">New</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="completed">Completed</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="spam">Spam</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="enquiries-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Reference</th>
+                                    <th>Interest</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="enquiries-table-body">
+                                <tr>
+                                    <td colspan="7" class="table-empty">
+                                        Enquiry data will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- LOWER DASHBOARD -->
+                <div class="dashboard-lower-grid">
+
+                    <section class="dashboard-panel" id="team">
+
+                        <div class="panel-header">
+                            <div>
+                                <p class="section-eyebrow">COLLABORATION</p>
+                                <h2>Admin Team</h2>
+                            </div>
+                        </div>
+
+                        <div id="admin-team-content" class="panel-placeholder">
+                            Team information will appear here.
+                        </div>
+
+                    </section>
+
+                    <section class="dashboard-panel" id="notifications">
+
+                        <div class="panel-header">
+                            <div>
+                                <p class="section-eyebrow">UPDATES</p>
+                                <h2>Notifications</h2>
+                            </div>
+                        </div>
+
+                        <div id="admin-notifications-content" class="panel-placeholder">
+                            Your notifications will appear here.
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- ACTIVITY -->
+                <section class="dashboard-panel" id="activity">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="section-eyebrow">ACCOUNTABILITY</p>
+                            <h2>Recent Activity</h2>
+                        </div>
+                    </div>
+
+                    <div id="activity-logs-content" class="panel-placeholder">
+                        Administrative activity will appear here.
+                    </div>
+
+                </section>
+
+                <!-- SETTINGS -->
+                <section class="dashboard-panel" id="settings">
+
+                    <div class="panel-header">
+                        <div>
+                            <p class="section-eyebrow">PREFERENCES</p>
+                            <h2>Account & Settings</h2>
+                        </div>
+                    </div>
+
+                    <div class="settings-account">
+                        <div>
+                            <strong id="settings-admin-name">Admin</strong>
+                            <p id="settings-admin-role">Administrator</p>
+                        </div>
+                        <span class="secure-account-label">Secure Account</span>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <div
+                id="dashboard-message"
+                class="login-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <footer class="admin-footer">
+                <span>© <span id="admin-year"></span> EduFellow Hub</span>
+                <span>Learn • Lead • Transform</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
 
 </body>
 </html>
